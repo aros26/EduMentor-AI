@@ -22,6 +22,8 @@ export default function ProjectsModule({ user, prefillIdea, clearPrefill }) {
   const [selectedProj, setSelectedProj] = useState(null);
   const [mentorAdvice, setMentorAdvice] = useState({});
   const [loadingMentor, setLoadingMentor] = useState(null);
+  const [projectPlans, setProjectPlans] = useState({});
+  const [loadingPlan, setLoadingPlan] = useState(null);
 
   const [form, setForm] = useState({
     title: '', description: '', requirements: '', difficulty: 'Beginner',
@@ -200,6 +202,23 @@ export default function ProjectsModule({ user, prefillIdea, clearPrefill }) {
     }
   }
 
+  async function generateExecutionPlan(p) {
+    setLoadingPlan(p.id);
+    try {
+      const fd = new FormData();
+      fd.append('project_title', p.title);
+      fd.append('project_description', p.description || p.requirements || p.title);
+      fd.append('difficulty', p.difficulty || 'Intermediate');
+      fd.append('deadline', p.deadline || '');
+      const d = await request('/api/ai/project/ai-plan', { method: 'POST', body: fd });
+      setProjectPlans(prev => ({ ...prev, [p.id]: d.plan }));
+    } catch (x) {
+      setProjectPlans(prev => ({ ...prev, [p.id]: '❌ ' + x.message }));
+    } finally {
+      setLoadingPlan(null);
+    }
+  }
+
   const filteredIdeas = diffFilter === 'All' ? ideas : ideas.filter(i => i.difficulty === diffFilter);
 
   return (
@@ -356,12 +375,22 @@ export default function ProjectsModule({ user, prefillIdea, clearPrefill }) {
                               <button className="secondary sm" onClick={() => askMentor(p.id)} disabled={loadingMentor === p.id}>
                                 <BrainCircuit size={14} /> {loadingMentor === p.id ? 'Thinking...' : 'AI Project Mentor'}
                               </button>
+                              <button className="secondary sm" onClick={() => generateExecutionPlan(p)} disabled={loadingPlan === p.id}>
+                                <FileText size={14} /> {loadingPlan === p.id ? 'Planning...' : 'AI Sprint Plan'}
+                              </button>
                             </div>
                           </div>
                         )}
 
                         {mentorAdvice[p.id] && (
                           <div className="answer" style={{ marginTop: 10 }}>{mentorAdvice[p.id]}</div>
+                        )}
+
+                        {projectPlans[p.id] && (
+                          <div className="ai-solution-inline" style={{ marginTop: 10 }}>
+                            <div className="solution-header"><b>🚀 AI Project Execution & Sprint Plan</b></div>
+                            <div style={{ whiteSpace: 'pre-wrap', fontSize: 13, lineHeight: 1.7 }}>{projectPlans[p.id]}</div>
+                          </div>
                         )}
 
                         {/* Files */}

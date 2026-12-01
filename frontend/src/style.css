@@ -506,7 +506,6 @@ footer span { float: right; }
   .two-col { grid-template-columns: 1fr; }
 }
 
-
 /* Digital Student Success Hub */
 .digital-hub{gap:18px}
 .hub-hero{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:28px 30px;border-radius:18px;background:linear-gradient(125deg,#142c4d,#254e78 65%,#376b91);color:#fff}
@@ -553,7 +552,6 @@ footer span { float: right; }
 .thesis-progress{padding:12px 0;border-bottom:1px solid var(--border,#e5eaf1)}
 .thesis-progress>div:first-child{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:8px}
 .thesis-progress small{color:var(--muted,#7b8794)}
+.hub-course-catalogue{margin-top:20px}.hub-course-catalogue>h4{font-size:14px;margin:0 0 10px}.hub-enrolled{font-size:10px;color:#24764f;background:#e6f6ee;padding:5px 8px;border-radius:20px;margin-top:10px}
 @media(max-width:850px){.hub-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.hub-hero{padding:20px}.hub-hero h2{font-size:21px}.hub-hero-icon{display:none}.hub-create{grid-template-columns:1fr}.hub-resource-grid{grid-template-columns:1fr}.hub-tabs{flex-wrap:nowrap;overflow-x:auto}.hub-tabs button{white-space:nowrap}.hub-stats{gap:8px}.hub-stats>div{padding:12px}}
-
-.hub-course-catalogue{margin-top:20px}.hub-course-catalogue>h4{font-size:14px;margin:0 0 10px}.hub-enrolled{font-size:10px;color:#24764f;background:#e6f6ee;padding:5px 8px;border-radius:20px;margin-top:10px}

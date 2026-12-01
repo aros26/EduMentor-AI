@@ -5,13 +5,17 @@ import {
   Menu, X, GraduationCap, ArrowRight, Bell, Download,
   ClipboardList, ChevronDown, ChevronUp, Eye, AlertTriangle,
   BookMarked, Send, FileCheck, Megaphone, Library, Rocket,
-  Award, Shield, Sparkles
+  Award, Shield, Sparkles, Map, MessageSquare, Target, Zap
 } from 'lucide-react';
 import { API, request, useData } from './api';
 import CoursesModule from './components/CoursesModule';
 import ProjectsModule from './components/ProjectsModule';
 import SkillsLearningModule from './components/SkillsLearningModule';
 import AdminModule from './components/AdminModule';
+import MeetingModule from './components/MeetingModule';
+import DeadlineModule from './components/DeadlineModule';
+import ResourcesModule from './components/ResourcesModule';
+import ThesisModule from './components/ThesisModule';
 import StudentHub from './components/StudentHub';
 
 // ─── App Root ─────────────────────────────────────────────────────────────────
@@ -53,7 +57,6 @@ export default function App() {
 
   const teacherNav = [
     ['dashboard', 'Dashboard', LayoutDashboard],
-    ['hub', 'Student Success Hub', Sparkles],
     ['courses', 'Courses', BookMarked],
     ['notices', 'Notice Board', Megaphone],
     ['materials', 'Course Materials', Library],
@@ -64,23 +67,22 @@ export default function App() {
 
   const studentNav = [
     ['dashboard', 'Dashboard', LayoutDashboard],
-    ['hub', 'Student Success Hub', Sparkles],
+    ['hub', 'Student Hub', Sparkles],
     ['courses', 'Courses', BookMarked],
     ['notices', 'Notices', Bell],
     ['materials', 'Course Materials', Library],
     ['assignments', 'My Assignments', ClipboardList],
     ['projects', 'Projects & Ideas', Rocket],
     ['skills', 'Skills & AI Path', Award],
-    ['thesis', 'Thesis Roadmap', BookOpen],
-    ['meetings', 'Meeting Notes', FileText],
-    ['tasks', 'Deadlines', AlarmClock],
-    ['resources', 'My Resources', FolderOpen],
+    ['thesis', 'Thesis Roadmap', Map],
+    ['meetings', 'Meeting Solver', MessageSquare],
+    ['tasks', 'Smart Deadlines', AlarmClock],
+    ['resources', 'Digital Resources', FolderOpen],
     ['ai', 'AI Assistant', BrainCircuit],
   ];
 
   const adminNav = [
     ['dashboard', 'Dashboard', LayoutDashboard],
-    ['hub', 'Student Success Hub', Sparkles],
     ['admin', 'Admin Console', Shield],
     ['courses', 'Courses', BookMarked],
     ['notices', 'Notice Board', Megaphone],
@@ -96,6 +98,8 @@ export default function App() {
   const roleLabel = isAdmin ? '🛡️ Administrator' : isTeacher ? '🧑‍🏫 Teacher' : '🎓 Student';
   const portalName = isAdmin ? 'Admin Portal' : isTeacher ? 'Teacher Portal' : 'Student Portal';
 
+  const aiTabs = ['thesis', 'meetings', 'tasks', 'resources', 'skills', 'projects'];
+
   return (
     <div className="app">
       <aside className={`sidebar ${themeClass} ${menu ? 'show' : ''}`}>
@@ -103,7 +107,7 @@ export default function App() {
           <div className="brandicon"><GraduationCap /></div>
           <div>
             <b>EduMentor<span>-AI</span></b>
-            <small>ACADEMIC & SKILL HUB</small>
+            <small>SMART ACADEMIC HUB</small>
           </div>
           <button className="close mobile" onClick={() => setMenu(false)}><X /></button>
         </div>
@@ -123,6 +127,7 @@ export default function App() {
             <Icon size={18} />
             {label}
             {id === 'ai' && <span className="new">AI</span>}
+            {aiTabs.includes(id) && <span className="new ai-tag">✨</span>}
           </button>
         ))}
 
@@ -148,7 +153,7 @@ export default function App() {
           </div>
           <div className="topright">
             <span className="statusdot" />
-            <span>{user.name}</span>
+            <span className="ai-status-label">AI Active</span>
             <div className="avatar smallavatar">{user.name?.[0]?.toUpperCase()}</div>
           </div>
         </header>
@@ -171,13 +176,13 @@ export default function App() {
               onStartIdea={idea => { setPrefillIdea(idea); setTab('projects'); }}
             />
           )}
-          {tab === 'thesis' && <Theses />}
-          {tab === 'meetings' && <Entries kind="meeting" />}
-          {tab === 'tasks' && <Entries kind="task" />}
-          {tab === 'resources' && <MyResources />}
+          {tab === 'thesis' && <ThesisModule />}
+          {tab === 'meetings' && <MeetingModule user={user} />}
+          {tab === 'tasks' && <DeadlineModule user={user} />}
+          {tab === 'resources' && <ResourcesModule user={user} />}
           {tab === 'ai' && <Assistant user={user} />}
 
-          <footer>© 2026 EduMentor-AI <span>AI-Powered Academic, Project & Skill Platform</span></footer>
+          <footer>© 2026 EduMentor-AI <span>AI-Powered Academic, Research & Skill Platform v4.0</span></footer>
         </section>
       </main>
     </div>
@@ -214,23 +219,25 @@ function Auth({ onAuth, mode, setMode }) {
           <b>EduMentor<span>-AI</span></b>
         </div>
         <div className="visualcopy">
-          <div className="eyebrow">AI-POWERED ACADEMIC PORTAL</div>
+          <div className="eyebrow">AI-POWERED ACADEMIC PLATFORM v4.0</div>
           <h1>Learn smarter.<br /><em>Build faster.</em></h1>
-          <p>An intelligent university & skill development workspace — share notices, manage courses, build projects, and get personalized AI mentorship.</p>
+          <p>An intelligent university platform — solve live meeting problems, manage deadlines, build projects, and get personalized AI mentorship powered by Google Gemini.</p>
           <div className="visualstats">
-            <div><b>📢</b><small>SMART NOTICES</small></div>
-            <div><b>🚀</b><small>PROJECT HUB</small></div>
+            <div><b>🎯</b><small>LIVE AI SOLVER</small></div>
+            <div><b>⏰</b><small>SMART DEADLINES</small></div>
+            <div><b>🗺️</b><small>THESIS ROADMAP</small></div>
+            <div><b>📚</b><small>AI RESOURCES</small></div>
             <div><b>🤖</b><small>AI MENTOR</small></div>
           </div>
         </div>
-        <div className="authfoot">EduMentor-AI · Smart Learning & Skill Platform</div>
+        <div className="authfoot">EduMentor-AI v4.0 · Powered by Google Gemini</div>
       </div>
 
       <div className="authform">
         <div className="formwrap">
           <div className="eyebrow">WELCOME TO EDUMENTOR-AI</div>
           <h2>{mode === 'login' ? 'Sign in to your account' : 'Create your account'}</h2>
-          <p className="muted">{mode === 'login' ? 'Enter your credentials to continue.' : 'Join the EduMentor academic community.'}</p>
+          <p className="muted">{mode === 'login' ? 'Enter your credentials to continue.' : 'Join the EduMentor AI academic community.'}</p>
 
           <form onSubmit={submit}>
             {mode === 'register' && (
@@ -319,7 +326,7 @@ function Dashboard({ user, setTab }) {
         <div className="page-header">
           <div className="eyebrow">TEACHER DASHBOARD</div>
           <h1>Welcome back, {user.name.split(' ')[0]}! 🧑‍🏫</h1>
-          <p className="muted">Manage your courses, notices, materials, assignments, and student projects.</p>
+          <p className="muted">Manage courses with AI syllabi, post notices, upload materials, and track student projects.</p>
         </div>
         <div className="statsgrid">
           {[
@@ -338,8 +345,8 @@ function Dashboard({ user, setTab }) {
           <button onClick={() => setTab('notices')} className="quick">
             <Megaphone /><b>Post a Notice</b><small>Announce to students with AI draft</small>
           </button>
-          <button onClick={() => setTab('materials')} className="quick">
-            <Library /><b>Upload Material</b><small>Share course files & slides</small>
+          <button onClick={() => setTab('courses')} className="quick">
+            <Sparkles /><b>AI Course Syllabus</b><small>Generate professional syllabi with AI</small>
           </button>
           <button onClick={() => setTab('projects')} className="quick">
             <Rocket /><b>Student Projects</b><small>Assign & evaluate projects</small>
@@ -349,18 +356,19 @@ function Dashboard({ user, setTab }) {
     );
   }
 
+  // Student dashboard
   return (
     <>
       <div className="page-header">
         <div className="eyebrow">STUDENT DASHBOARD</div>
         <h1>Welcome back, {user.name.split(' ')[0]}! 🎓</h1>
-        <p className="muted">Stay on top of notices, courses, assignments, projects, and AI learning roadmaps.</p>
+        <p className="muted">Your AI-powered academic hub. Solve problems live, manage deadlines, build projects.</p>
       </div>
       <div className="statsgrid">
         {[
           ['New Notices', d.total_notices ?? 0, Bell, 'blue'],
           ['Course Materials', d.total_materials ?? 0, Library, 'purple'],
-          ['Pending Assignments', d.pending_assignments ?? 0, ClipboardList, 'orange'],
+          ['Pending Tasks', d.pending_tasks ?? 0, AlarmClock, 'orange'],
           ['Active Projects', d.projects_count ?? 0, Rocket, 'green'],
         ].map(([label, val, Icon, color]) => (
           <div className="stat" key={label}>
@@ -368,6 +376,30 @@ function Dashboard({ user, setTab }) {
             <div><small>{label}</small><strong>{val}</strong></div>
           </div>
         ))}
+      </div>
+
+      {/* AI Feature Cards */}
+      <div className="ai-features-grid">
+        <button onClick={() => setTab('meetings')} className="ai-feature-card blue-card">
+          <MessageSquare size={22} />
+          <b>Live Problem Solver</b>
+          <small>Raise any meeting problem → AI solves it instantly</small>
+        </button>
+        <button onClick={() => setTab('tasks')} className="ai-feature-card orange-card">
+          <AlarmClock size={22} />
+          <b>Smart Deadlines</b>
+          <small>AI analyzes & prioritizes all your deadlines</small>
+        </button>
+        <button onClick={() => setTab('thesis')} className="ai-feature-card purple-card">
+          <Map size={22} />
+          <b>Thesis Roadmap</b>
+          <small>AI-powered research roadmap & chapter outlines</small>
+        </button>
+        <button onClick={() => setTab('resources')} className="ai-feature-card teal-card">
+          <FolderOpen size={22} />
+          <b>Digital Resources</b>
+          <small>AI finds PPT, PDF, Docs & tools for any topic</small>
+        </button>
       </div>
 
       {d.recent_projects?.length > 0 && (
@@ -393,14 +425,14 @@ function Dashboard({ user, setTab }) {
       )}
 
       <div className="quickgrid">
-        <button onClick={() => setTab('notices')} className="quick">
-          <Bell /><b>View Notices</b><small>Read & AI-summarize announcements</small>
+        <button onClick={() => setTab('courses')} className="quick">
+          <BookMarked /><b>AI Course Advisor</b><small>Get personalized course recommendations</small>
         </button>
         <button onClick={() => setTab('projects')} className="quick">
-          <Rocket /><b>Projects & Ideas</b><small>Build & submit projects</small>
+          <Rocket /><b>Projects & Ideas</b><small>Build & submit projects with AI plan</small>
         </button>
         <button onClick={() => setTab('skills')} className="quick">
-          <Award /><b>Skills & AI Roadmap</b><small>Personalized learning path</small>
+          <Award /><b>Skills & AI Roadmap</b><small>Personalized career learning path</small>
         </button>
       </div>
     </>
@@ -466,7 +498,7 @@ function NoticeBoard({ user }) {
       <div className="panelhead">
         <div>
           <h3>📢 Notice Board</h3>
-          <p className="muted">{isTeacherOrAdmin ? 'Post announcements for students across courses.' : 'Latest announcements from your instructors.'}</p>
+          <p className="muted">{isTeacherOrAdmin ? 'Post AI-drafted announcements for students across courses.' : 'Latest announcements from your instructors — AI can summarize them.'}</p>
         </div>
         <div className="formrow" style={{ margin: 0, flexWrap: 'nowrap' }}>
           <select value={courseFilter} onChange={e => setCourseFilter(e.target.value)} style={{ maxWidth: 180 }}>
@@ -592,12 +624,21 @@ function CourseMaterials({ user }) {
     await request('/api/materials/' + id, { method: 'DELETE' }); reload();
   }
 
+  const fileTypeIcon = (ct) => {
+    if (!ct) return '📁';
+    if (ct.includes('pdf')) return '📄';
+    if (ct.includes('powerpoint') || ct.includes('presentation')) return '📊';
+    if (ct.includes('word') || ct.includes('wordprocessingml')) return '📝';
+    if (ct.includes('image')) return '🖼️';
+    return '📁';
+  };
+
   return (
     <div className="panel">
       <div className="panelhead">
         <div>
           <h3>📚 Course Materials</h3>
-          <p className="muted">{isTeacherOrAdmin ? 'Upload files and lecture notes for your students.' : 'Download materials and generate AI study guides.'}</p>
+          <p className="muted">{isTeacherOrAdmin ? 'Upload PPT, PDF, Docs for your students. AI creates study guides.' : 'Download course files. AI generates comprehensive study guides for each material.'}</p>
         </div>
         <div className="formrow" style={{ margin: 0, flexWrap: 'nowrap' }}>
           <select value={courseFilter} onChange={e => setCourseFilter(e.target.value)} style={{ maxWidth: 180 }}>
@@ -637,15 +678,15 @@ function CourseMaterials({ user }) {
         <Empty title="No materials yet" text={isTeacherOrAdmin ? 'Upload your first course file.' : 'No materials uploaded yet.'} />
       )}
 
-      <div className="projectlist">
+      <div className="materials-grid">
         {data.map(m => (
-          <div key={m.id}>
-            <div className="project">
-              <div className="projecticon"><FileText /></div>
-              <div className="projectinfo">
-                <b>{m.title} <span className="pill pill-blue">{m.course_name}</span></b>
-                <small>{m.description || m.filename} · by {m.teacher_name}</small>
-              </div>
+          <div key={m.id} className="material-card">
+            <div className="material-icon">{fileTypeIcon(m.content_type)}</div>
+            <div className="material-info">
+              <b>{m.title} <span className="pill pill-blue">{m.course_name}</span></b>
+              <small>{m.description || m.filename} · by {m.teacher_name}</small>
+            </div>
+            <div className="material-actions">
               <button className="secondary sm" onClick={() => aiStudy(m.id)} disabled={loadingGuide === m.id}>
                 <Sparkles size={13} /> {loadingGuide === m.id ? 'Generating...' : 'AI Study Guide'}
               </button>
@@ -656,7 +697,7 @@ function CourseMaterials({ user }) {
                 <button className="iconbtn danger" onClick={() => del(m.id)}><Trash2 size={15} /></button>
               )}
             </div>
-            {guides[m.id] && <div className="answer" style={{ marginBottom: 12 }}>{guides[m.id]}</div>}
+            {guides[m.id] && <div className="answer material-guide" style={{ marginTop: 10 }}>{guides[m.id]}</div>}
           </div>
         ))}
       </div>
@@ -846,192 +887,38 @@ function Assignments({ user }) {
   );
 }
 
-// ─── Thesis (Student) ─────────────────────────────────────────────────────────
-
-function Theses() {
-  const [data, , , reload] = useData('/api/theses', 0);
-  const [show, setShow] = useState(false);
-  const [f, setF] = useState({ title: '', topic: '', status: 'Planning', progress: 0 });
-  const [err, setErr] = useState('');
-
-  async function save(e) {
-    e.preventDefault();
-    try {
-      await request('/api/theses', { method: 'POST', body: JSON.stringify({ ...f, progress: Number(f.progress) }) });
-      setShow(false); setF({ title: '', topic: '', status: 'Planning', progress: 0 }); reload();
-    } catch (x) { setErr(x.message); }
-  }
-
-  async function del(id) {
-    if (!confirm('Delete this thesis?')) return;
-    await request('/api/theses/' + id, { method: 'DELETE' }); reload();
-  }
-
-  return (
-    <>
-      <div className="panel">
-        <div className="panelhead">
-          <div><h3>Thesis Roadmap</h3><p className="muted">Structure your research journey.</p></div>
-          <button className="primary" onClick={() => setShow(!show)}><Plus size={16} /> Add Thesis</button>
-        </div>
-        {show && (
-          <form className="inlineform" onSubmit={save}>
-            <label>Title <input required value={f.title} onChange={e => setF({ ...f, title: e.target.value })} placeholder="e.g. AI-powered learning systems" /></label>
-            <label>Research Topic <textarea value={f.topic} onChange={e => setF({ ...f, topic: e.target.value })} placeholder="Describe your research question..." /></label>
-            <div className="formrow">
-              <label>Status
-                <select value={f.status} onChange={e => setF({ ...f, status: e.target.value })}>
-                  {['Planning', 'Literature Review', 'Methodology', 'Development', 'Writing', 'Completed'].map(x => <option key={x}>{x}</option>)}
-                </select>
-              </label>
-              <label>Progress (%)
-                <input type="number" min="0" max="100" value={f.progress} onChange={e => setF({ ...f, progress: e.target.value })} />
-              </label>
-            </div>
-            {err && <div className="error">{err}</div>}
-            <button className="primary">Save Project</button>
-          </form>
-        )}
-        {data.length ? data.map(t => (
-          <div className="project" key={t.id}>
-            <div className="projecticon"><BookOpen /></div>
-            <div className="projectinfo">
-              <b>{t.title}</b>
-              <small>{t.status} · {t.topic}</small>
-              <div className="progress"><i style={{ width: t.progress + '%' }} /></div>
-            </div>
-            <b className="percent">{t.progress}%</b>
-            <button className="iconbtn danger" onClick={() => del(t.id)}><Trash2 size={16} /></button>
-          </div>
-        )) : !show && <Empty title="No thesis projects" text="Start your first research project." />}
-      </div>
-      <div className="hint">Tip: Break your thesis into milestones and update progress regularly.</div>
-    </>
-  );
-}
-
-// ─── Entries (Student) ────────────────────────────────────────────────────────
-
-function Entries({ kind }) {
-  const [data, , , reload] = useData('/api/entries?kind=' + kind, 0);
-  const [show, setShow] = useState(false);
-  const [f, setF] = useState({ title: '', content: '', due_date: '' });
-
-  async function save(e) {
-    e.preventDefault();
-    await request('/api/entries', { method: 'POST', body: JSON.stringify({ ...f, kind }) });
-    setF({ title: '', content: '', due_date: '' }); setShow(false); reload();
-  }
-
-  async function toggle(id) { await request('/api/entries/' + id + '/complete', { method: 'PATCH' }); reload(); }
-  async function del(id) { await request('/api/entries/' + id, { method: 'DELETE' }); reload(); }
-
-  return (
-    <div className="panel">
-      <div className="panelhead">
-        <div>
-          <h3>{kind === 'meeting' ? 'Meeting Notes' : 'Deadlines & Reminders'}</h3>
-          <p className="muted">{kind === 'meeting' ? 'Log supervisor discussions.' : 'Track upcoming tasks.'}</p>
-        </div>
-        <button className="primary" onClick={() => setShow(!show)}>
-          <Plus size={16} /> Add {kind === 'meeting' ? 'Meeting' : 'Task'}
-        </button>
-      </div>
-      {show && (
-        <form className="inlineform" onSubmit={save}>
-          <label>Title <input required value={f.title} onChange={e => setF({ ...f, title: e.target.value })} /></label>
-          <label>{kind === 'meeting' ? 'Notes & Action Points' : 'Description'}
-            <textarea value={f.content} onChange={e => setF({ ...f, content: e.target.value })} />
-          </label>
-          {kind === 'task' && <label>Due Date <input type="date" value={f.due_date} onChange={e => setF({ ...f, due_date: e.target.value })} /></label>}
-          <button className="primary">Save {kind}</button>
-        </form>
-      )}
-      {data.length ? data.map(e => (
-        <div className="entry" key={e.id}>
-          <button className={`check ${e.completed ? 'checked' : ''}`} onClick={() => toggle(e.id)}><CheckCircle2 size={19} /></button>
-          <div className="entrybody">
-            <b className={e.completed ? 'strike' : ''}>{e.title}</b>
-            {e.content && <p>{e.content}</p>}
-            {e.due_date && <small>Due {e.due_date}</small>}
-          </div>
-          <button className="iconbtn danger" onClick={() => del(e.id)}><Trash2 size={16} /></button>
-        </div>
-      )) : !show && <Empty title={kind === 'meeting' ? 'No meeting notes' : 'No tasks yet'} text="Click the button above to add one." />}
-    </div>
-  );
-}
-
-// ─── My Resources (Student) ───────────────────────────────────────────────────
-
-function MyResources() {
-  const [data, , , reload] = useData('/api/resources', 0);
-  const [title, setTitle] = useState('');
-  const [file, setFile] = useState(null);
-  const [msg, setMsg] = useState('');
-
-  async function upload(e) {
-    e.preventDefault(); if (!file) return;
-    const fd = new FormData(); fd.append('title', title); fd.append('file', file);
-    try {
-      await request('/api/resources', { method: 'POST', body: fd });
-      setMsg('✅ Uploaded!'); setTitle(''); setFile(null); reload(); e.target.reset();
-    } catch (x) { setMsg('❌ ' + x.message); }
-  }
-
-  async function del(id) {
-    if (!confirm('Delete this resource?')) return;
-    await request('/api/resources/' + id, { method: 'DELETE' }); reload();
-  }
-
-  return (
-    <div className="panel">
-      <div className="panelhead">
-        <div><h3>My Resource Library</h3><p className="muted">Your personal research files.</p></div>
-        <FolderOpen />
-      </div>
-      <form className="uploadbox" onSubmit={upload}>
-        <Upload size={25} /><b>Upload a Resource</b>
-        <p>PDF, PPT, DOCX, TXT · Personal files for your research</p>
-        <input required placeholder="Resource title" value={title} onChange={e => setTitle(e.target.value)} />
-        <input required type="file" accept=".pdf,.ppt,.pptx,.doc,.docx,.txt"
-          onChange={e => setFile(e.target.files[0])} />
-        <button className="primary" disabled={!file}>Upload File</button>
-        {msg && <small>{msg}</small>}
-      </form>
-      {data.map(r => (
-        <div className="project" key={r.id}>
-          <div className="projecticon"><FileText /></div>
-          <div className="projectinfo"><b>{r.title}</b><small>{r.filename}</small></div>
-          <a className="textbutton" href={API + r.url} target="_blank" rel="noreferrer">Open <ArrowRight size={14} /></a>
-          <button className="iconbtn danger" onClick={() => del(r.id)}><Trash2 size={15} /></button>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ─── AI Assistant ─────────────────────────────────────────────────────────────
+// ─── AI Assistant (Enhanced with Chat History) ────────────────────────────────
 
 function Assistant({ user }) {
+  const [messages, setMessages] = useState([]);
   const [q, setQ] = useState('');
-  const [answer, setAnswer] = useState('');
   const [loading, setLoading] = useState(false);
+  const [contextType, setContextType] = useState('general');
 
   async function ask(e) {
-    e.preventDefault(); setLoading(true); setAnswer('');
+    e.preventDefault();
+    if (!q.trim()) return;
+    const userMsg = q.trim();
+    setQ(''); setLoading(true);
+    setMessages(prev => [...prev, { role: 'user', text: userMsg }]);
+
     try {
-      const fd = new FormData(); fd.append('question', q);
-      const d = await request('/api/ai/ask', { method: 'POST', body: fd });
-      setAnswer(d.answer);
-    } catch (x) { setAnswer('❌ ' + x.message); }
-    finally { setLoading(false); }
+      const history = messages.slice(-6).map(m => `${m.role}: ${m.text}`).join('\n');
+      const fd = new FormData();
+      fd.append('message', userMsg);
+      fd.append('conversation_history', history);
+      fd.append('context_type', contextType);
+      const d = await request('/api/ai/chat', { method: 'POST', body: fd });
+      setMessages(prev => [...prev, { role: 'ai', text: d.reply }]);
+    } catch (x) {
+      setMessages(prev => [...prev, { role: 'ai', text: '❌ ' + x.message }]);
+    } finally { setLoading(false); }
   }
 
   const isTeacher = user.role === 'teacher' || user.role === 'admin';
   const tips = isTeacher
-    ? ['Draft a clear project rubric for Web Development.', 'Help me write an assignment description.', 'Suggest evaluation criteria for student capstone projects.']
-    : ['Recommend next skills for my target career.', 'Summarize my active projects and tasks.', 'Explain REST API architecture for my project.'];
+    ? ['Draft a project rubric for Web Development', 'Generate an assignment description for algorithms', 'Suggest evaluation criteria for capstone projects', 'Create a quiz on data structures']
+    : ['Recommend skills for my target career', 'Help me solve my thesis methodology problem', 'Create a study plan for my upcoming exam', 'Explain REST API for my project'];
 
   return (
     <div className="aiwrap">
@@ -1040,28 +927,70 @@ function Assistant({ user }) {
         <div>
           <div className="eyebrow">YOUR AI ACADEMIC & SKILL COMPANION</div>
           <h2>Ask EduMentor AI</h2>
-          <p>Get instant help with courses, projects, skill roadmaps, research, and assignments. Powered by Google Gemini.</p>
+          <p>Multi-turn conversation with memory. Get help with courses, projects, thesis, deadlines, and skill roadmaps. Powered by Google Gemini.</p>
         </div>
       </div>
+
       <div className="panel chatpanel">
-        <div className="chatintro">
-          <div className="aiavatar"><BrainCircuit /></div>
-          <div><b>EduMentor Assistant</b><small>Gemini AI · Ready to help · {user.role} mode</small></div>
-        </div>
-        <p className="muted">Try asking:</p>
-        <div className="ai-tips">
-          {tips.map(t => (
-            <button key={t} className="tip-chip" onClick={() => setQ(t)}>{t}</button>
+        {/* Context Selector */}
+        <div className="context-selector">
+          <small className="muted">Context mode:</small>
+          {['general', 'thesis', 'projects', 'deadlines'].map(c => (
+            <button key={c} className={`context-chip ${contextType === c ? 'active' : ''}`}
+              onClick={() => setContextType(c)}>
+              {c === 'general' ? '🌐' : c === 'thesis' ? '📖' : c === 'projects' ? '🚀' : '⏰'} {c}
+            </button>
           ))}
         </div>
-        {answer && <div className="answer">{answer}</div>}
+
+        {/* Quick prompts */}
+        {messages.length === 0 && (
+          <>
+            <div className="chatintro">
+              <div className="aiavatar"><BrainCircuit /></div>
+              <div><b>EduMentor Assistant</b><small>Gemini AI · Multi-turn Chat · {user.role} mode</small></div>
+            </div>
+            <p className="muted">Try asking:</p>
+            <div className="ai-tips">
+              {tips.map(t => (
+                <button key={t} className="tip-chip" onClick={() => setQ(t)}>{t}</button>
+              ))}
+            </div>
+          </>
+        )}
+
+        {/* Chat Messages */}
+        <div className="chat-messages-main">
+          {messages.map((m, i) => (
+            <div key={i} className={`chat-msg ${m.role === 'user' ? 'user-msg' : 'ai-msg'}`}>
+              <div className="msg-avatar">{m.role === 'user' ? '👤' : '🤖'}</div>
+              <div className="msg-bubble">
+                <div style={{ whiteSpace: 'pre-wrap', lineHeight: 1.7 }}>{m.text}</div>
+              </div>
+            </div>
+          ))}
+          {loading && (
+            <div className="chat-msg ai-msg">
+              <div className="msg-avatar">🤖</div>
+              <div className="msg-bubble typing-indicator"><span /><span /><span /></div>
+            </div>
+          )}
+        </div>
+
+        {messages.length > 0 && (
+          <button className="textbutton" style={{ marginBottom: 8 }} onClick={() => setMessages([])}>
+            🔄 Clear conversation
+          </button>
+        )}
+
         <form className="askform" onSubmit={ask}>
-          <input required value={q} onChange={e => setQ(e.target.value)} placeholder="Ask anything about your courses, projects, or skills..." />
+          <input required value={q} onChange={e => setQ(e.target.value)}
+            placeholder="Ask anything about your courses, projects, thesis, or career..." />
           <button className="primary" disabled={loading}>
             {loading ? 'Thinking...' : 'Ask AI'} <ArrowRight size={16} />
           </button>
         </form>
-        <small className="muted">Powered by Google Gemini. Your courses, projects, and skills provide personalized context.</small>
+        <small className="muted">Powered by Google Gemini. Remembers up to 6 previous messages in this session.</small>
       </div>
     </div>
   );

@@ -200,6 +200,95 @@ def run_all_tests():
     r = client.post("/api/skills", json={"name": "Docker", "category": "Engineering Practices", "difficulty": "Intermediate"}, headers=_auth_header(admin_token))
     assert r.status_code == 200, r.text
 
+    # 8. EduMentor-AI v4.0 Digital & AI Features
+    r = client.post("/api/entries", json={
+        "kind": "task", "title": "Submit Methodology Draft", "content": "Finish section 3.2", "due_date": "2026-12-05"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200, r.text
+
+    r = client.post("/api/theses", json={
+        "title": "Adaptive AI Tutoring", "topic": "Personalized learning paths", "status": "Methodology", "progress": 45
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200, r.text
+    thesis_id = r.json()["id"]
+
+    r = client.put(f"/api/theses/{thesis_id}", json={
+        "title": "Adaptive AI Tutoring", "topic": "Personalized learning paths", "status": "Development", "progress": 60
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200, r.text
+
+    r = client.post("/api/ai/meeting/solve", data={
+        "problem": "My supervisor suggested refining my evaluation metrics.", "meeting_title": "Weekly Thesis Sync"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "solution" in r.json(), r.text
+
+    r = client.post("/api/ai/deadline/analyze", headers=_auth_header(student_token))
+    assert r.status_code == 200 and "analysis" in r.json(), r.text
+
+    r = client.post("/api/ai/deadline/reminder-text", data={
+        "task_title": "Submit Methodology Draft", "due_date": "2026-12-05"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "reminder_text" in r.json(), r.text
+
+    r = client.post("/api/ai/resources/recommend", data={
+        "topic": "Machine Learning", "resource_type": "pdf"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "resources" in r.json(), r.text
+
+    r = client.post("/api/ai/resources/summarize-material", data={
+        "material_title": "Neural Networks Intro", "course_name": "CSE-301"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "study_guide" in r.json(), r.text
+
+    r = client.post("/api/ai/thesis/roadmap", data={
+        "thesis_title": "Adaptive AI Tutoring", "current_status": "Development", "current_progress": "60"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "roadmap" in r.json(), r.text
+
+    r = client.post("/api/ai/thesis/chapter-outline", data={
+        "thesis_title": "Adaptive AI Tutoring", "chapter_name": "Chapter 3: Research Methodology"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "outline" in r.json(), r.text
+
+    r = client.post("/api/ai/course/recommend-registration", data={
+        "student_interests": "AI, Web", "target_career": "AI Engineer", "skill_level": "Intermediate"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "advice" in r.json(), r.text
+
+    r = client.post("/api/ai/course/generate-syllabus", data={
+        "course_title": "Software Engineering", "course_code": "CSE-301"
+    }, headers=_auth_header(teacher_token))
+    assert r.status_code == 200 and "syllabus" in r.json(), r.text
+
+    r = client.post("/api/ai/skill/career-roadmap", data={
+        "target_role": "AI Engineer", "timeline_months": "6"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "roadmap" in r.json(), r.text
+
+    r = client.post("/api/ai/project/ai-plan", data={
+        "project_title": "Capstone API Implementation", "difficulty": "Intermediate"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "plan" in r.json(), r.text
+
+    r = client.post("/api/ai/chat", data={
+        "message": "What should I focus on next?", "conversation_history": "User: Hi", "context_type": "general"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "reply" in r.json(), r.text
+
+    # 9. Digital Student Hub (/api/hub/*)
+    r = client.get("/api/hub/overview", headers=_auth_header(student_token))
+    assert r.status_code == 200 and "meetings" in r.json(), r.text
+
+    r = client.post("/api/hub/ai-help", json={
+        "question": "How do I structure my thesis evaluation?", "area": "Thesis and research"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "answer" in r.json(), r.text
+
+    r = client.post("/api/hub/course-match", json={
+        "goals": "AI Engineer", "completed_courses": "CS101", "preferred_level": "Intermediate"
+    }, headers=_auth_header(student_token))
+    assert r.status_code == 200 and "recommendation" in r.json(), r.text
+
     print("ALL BACKEND TESTS PASSED!")
 
 

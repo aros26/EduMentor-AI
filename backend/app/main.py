@@ -21,9 +21,9 @@ from .schemas import (
 from .security import hash_password, verify_password, make_token
 from .services.gemini_service import generate_answer, generate_specialized_ai
 from .deps import current_user, require_teacher, require_student, save_upload, UPLOAD
-from .routers import courses, projects_skills, student_hub
+from .routers import courses, projects_skills, ai_features, student_hub
 
-app = FastAPI(title="EduMentor-AI API", version="3.0.0")
+app = FastAPI(title="EduMentor-AI API", version="4.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -46,6 +46,7 @@ app.mount("/uploads", StaticFiles(directory=str(UPLOAD)), name="uploads")
 
 app.include_router(courses.router)
 app.include_router(projects_skills.router)
+app.include_router(ai_features.router)
 app.include_router(student_hub.router)
 
 
@@ -129,7 +130,7 @@ def assignment_dict(a: Assignment, my_sub_map: dict[int, Submission] | None = No
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "service": "EduMentor-AI", "version": "3.0.0"}
+    return {"status": "ok", "service": "EduMentor-AI", "version": "4.0.0"}
 
 
 # ─── Auth & Profile ───────────────────────────────────────────────────────────

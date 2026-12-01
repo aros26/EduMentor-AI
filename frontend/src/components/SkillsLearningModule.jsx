@@ -21,6 +21,9 @@ export default function SkillsLearningModule({ user, onUserUpdate, onStartIdea }
   const [roadmap, setRoadmap] = useState('');
   const [roadmapMode, setRoadmapMode] = useState('');
   const [loadingRoadmap, setLoadingRoadmap] = useState(false);
+  const [careerPlan, setCareerPlan] = useState('');
+  const [loadingCareer, setLoadingCareer] = useState(false);
+  const [careerMonths, setCareerMonths] = useState(6);
 
   const loadRecs = useCallback(() => {
     setLoadingRecs(true);
@@ -75,6 +78,25 @@ export default function SkillsLearningModule({ user, onUserUpdate, onStartIdea }
     }
   }
 
+  async function generateCareerPlan() {
+    const role = (profile.target_role || '').trim() || 'Software Engineer';
+    setLoadingCareer(true);
+    setCareerPlan('');
+    try {
+      const completedNames = skills.filter(s => s.user_status === 'Completed').map(s => s.name).join(', ');
+      const fd = new FormData();
+      fd.append('target_role', role);
+      fd.append('current_skills', completedNames || profile.interests || '');
+      fd.append('timeline_months', String(careerMonths));
+      const d = await request('/api/ai/skill/career-roadmap', { method: 'POST', body: fd });
+      setCareerPlan(d.roadmap);
+    } catch (x) {
+      setCareerPlan('❌ ' + x.message);
+    } finally {
+      setLoadingCareer(false);
+    }
+  }
+
   const categories = ['All', ...Array.from(new Set(skills.map(s => s.category)))];
   const filteredSkills = catFilter === 'All' ? skills : skills.filter(s => s.category === catFilter);
 
@@ -121,9 +143,19 @@ export default function SkillsLearningModule({ user, onUserUpdate, onStartIdea }
                   <div className="eyebrow">NEXT RECOMMENDED ACTIVITY</div>
                   <p style={{ margin: '4px 0 0', fontSize: 13 }}>{recs.next_activity}</p>
                 </div>
-                <button className="primary" onClick={generateRoadmap} disabled={loadingRoadmap}>
-                  <BrainCircuit size={15} /> {loadingRoadmap ? 'Generating...' : 'AI Learning Roadmap'}
-                </button>
+                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <button className="primary" onClick={generateRoadmap} disabled={loadingRoadmap}>
+                    <BrainCircuit size={15} /> {loadingRoadmap ? 'Generating...' : 'AI Learning Roadmap'}
+                  </button>
+                  <select value={careerMonths} onChange={e => setCareerMonths(Number(e.target.value))} style={{ padding: '8px 10px', borderRadius: 7, border: '1px solid #dde4ef', fontSize: 11 }}>
+                    <option value={3}>3 Months</option>
+                    <option value={6}>6 Months</option>
+                    <option value={12}>12 Months</option>
+                  </select>
+                  <button className="secondary" onClick={generateCareerPlan} disabled={loadingCareer}>
+                    <Sparkles size={15} /> {loadingCareer ? 'Building...' : 'AI Career Plan'}
+                  </button>
+                </div>
               </div>
 
               {roadmap && (
@@ -135,6 +167,18 @@ export default function SkillsLearningModule({ user, onUserUpdate, onStartIdea }
                     </div>
                   </div>
                   <div className="answer">{roadmap}</div>
+                </div>
+              )}
+
+              {careerPlan && (
+                <div className="panel">
+                  <div className="panelhead">
+                    <div>
+                      <h3>🎯 AI Career Gap & Month-by-Month Plan ({careerMonths} Months)</h3>
+                      <p className="muted">Target Role: {profile.target_role || 'Software Engineer'}</p>
+                    </div>
+                  </div>
+                  <div className="answer">{careerPlan}</div>
                 </div>
               )}
 

@@ -1,92 +1,191 @@
-# EduMentor-AI — Smart Academic, Project & Skill Platform
+# 🎓 EduMentor-AI v4.0 — AI-Powered Smart Academic Platform
 
-A full-stack university learning, project management, and AI-powered skill development platform with **Student**, **Teacher**, and **Admin** portals.
+> **Fully digital, AI-driven university platform** where every student problem has an AI solution. Powered by Google Gemini.
 
-## 🚀 Key Features
+[![GitHub](https://img.shields.io/badge/GitHub-EduMentor--AI-blue)](https://github.com/aros26/EduMentor-AI)
+[![Version](https://img.shields.io/badge/version-4.0.0-green)]()
+[![AI](https://img.shields.io/badge/AI-Google%20Gemini-orange)]()
+[![Stack](https://img.shields.io/badge/Stack-FastAPI%20%2B%20React%20%2B%20SQLite-purple)]()
 
-### 🧑‍🏫 Teacher Portal
-- **Courses**: Create and manage academic courses with enrollment tracking.
-- **Notice Board**: Post course-specific or general announcements (`Normal` / `Urgent`) with **AI Draft Content**.
-- **Course Materials**: Upload lecture slides, PDFs, and study files for students.
-- **Assignments & Grading**: Create assignments with deadlines, review student submissions, and assign grades & feedback.
-- **Project Assignments & Evaluation**: Assign structured projects to all students or individuals, review deliverables, and evaluate with scores, grades, and feedback.
+---
 
-### 🎓 Student Portal
-- **Courses**: Browse and enroll in courses.
-- **Notices & Materials**: Read teacher notices with **AI Summarize**, download course materials, and generate **AI Study Guides**.
-- **Assignments**: Submit assignment files and view teacher grades & feedback.
-- **Project Management**: Browse Beginner/Intermediate/Advanced project ideas, accept teacher project assignments, create personal projects, upload project documents, track progress, and view project history & **AI Project Mentor** advice.
-- **Skill Development & Personalized Learning**: Explore 13+ technical & professional skills (Java, Python, C, C++, JavaScript, Web Dev, App Dev, Database Management, AI, Machine Learning, Software Engineering, Communication Skills, Problem Solving), track progress, receive personalized recommendations, and generate an **AI Learning Roadmap**.
-- **Thesis Roadmap, Meeting Notes, Deadlines & Resource Library**.
+## 🚀 What's New in v4.0
 
-### 🛡️ Admin Portal
-- Manage users (Students, Teachers, Admins) and account access.
-- Manage project categories, skills catalog, and learning resources.
-- Moderate project assignments and monitor platform-wide project activity.
+### 🔴 1. Meeting Live Problem Solver
+Students can raise **live academic problems** during supervisor/group meetings and get instant AI solutions:
+- **Root cause analysis** of the problem
+- **Step-by-step solution** with actionable guidance
+- **Resources to consult** (books, tools, references)
+- **Next steps** and prevention tips
+- Save solutions directly as **meeting notes**
+- Full **AI Chat** mode with multi-turn memory
+- Quick problem shortcuts (common meeting scenarios)
 
-### 🤖 AI Assistant (Google Gemini)
-- Context-aware AI Assistant using your courses, projects, skills, notices, and assignments.
-- Specialized AI tools: Notice Summarizer, Material Study Guide, AI Learning Roadmap, AI Project Mentor, and Teacher AI Draft Co-Pilot.
+### ⏰ 2. Smart Deadline / Digital Reminder System
+AI analyzes all deadlines and gives **personalized priority advice**:
+- 🚨 Urgency classification (overdue / critical / soon / normal)
+- 📊 AI deadline analysis with today's focus recommendation
+- 🔔 **AI-generated personalized reminder texts** per task
+- Filter by status (pending/done)
+- Real-time urgency badges with days remaining
+
+### 📂 3. Digital Resources (AI-Powered)
+Complete digital resource library with AI intelligence:
+- 🔍 **AI Resource Finder**: Enter any topic → AI recommends PPT, PDF, Docs, Videos, Tools
+- Grid/List view toggle with search and type filters
+- **AI Study Guide** generation for every uploaded file
+- Star/favorite your best resources
+- Supports PDF, PPT, DOCX, TXT, ZIP, PNG, JPG
+
+### 🗺️ 4. Digital Thesis Roadmap (AI-Powered)
+AI guides students through their entire research journey:
+- 📅 **Full thesis roadmap** with week-by-week milestones
+- 📄 **AI Chapter Outlines** for every thesis chapter
+- Phase progress overview (Planning → Literature → Methodology → Development → Writing → Completed)
+- Progress tracker with visual phase indicators
+- Current phase focus with immediate action items
+
+### 📚 5. Course Outline — AI Registration + Digital Syllabus
+- 🎯 **AI Course Registration Advisor**: Based on interests, career goals, and skill level, AI recommends which courses to enroll in
+- 📋 **AI Course Syllabus Generator**: Auto-generate complete 16-week professional syllabi with learning outcomes, assessment structure, and weekly schedule
+- Courses shown as enrolled / available with one-click AI syllabus view
+
+### 🛠️ 6. Project & Skill Development (Enhanced)
+- 🚀 **AI Project Plan**: Full sprint plan, tech stack recommendation, task breakdown
+- 🎯 **AI Career Skill Roadmap**: Month-by-month learning plan for target roles
+- Portfolio project suggestions, certification guidance
+
+### 🤖 7. AI Assistant Upgrade
+- **Multi-turn conversation** with 6-message memory
+- **Context modes**: general | thesis | projects | deadlines
+- Personalized suggestions based on student role and data
+
+---
+
+## 🏗️ Tech Stack
+
+| Layer | Technology |
+|-------|-----------|
+| **Backend** | FastAPI (Python) + SQLite + SQLAlchemy |
+| **AI Engine** | Google Gemini API (`gemini-2.0-flash`) |
+| **Frontend** | React + Vite + Lucide Icons |
+| **Auth** | JWT Bearer Tokens + bcrypt |
+| **Storage** | Local file storage (uploads/) |
+
+---
+
+## 📁 Project Structure
+
+```
+EduMentor-AI-Pro/
+├── backend/
+│   ├── app/
+│   │   ├── main.py              # FastAPI app + all core APIs
+│   │   ├── models.py            # SQLAlchemy models
+│   │   ├── schemas.py           # Pydantic schemas
+│   │   ├── database.py          # DB setup + seeding
+│   │   ├── security.py          # JWT + bcrypt
+│   │   ├── deps.py              # Dependencies
+│   │   ├── services/
+│   │   │   └── gemini_service.py  # Google Gemini AI
+│   │   └── routers/
+│   │       ├── courses.py        # Course management
+│   │       ├── projects_skills.py # Projects & skills
+│   │       └── ai_features.py    # 🆕 All AI endpoints
+│   ├── requirements.txt
+│   └── uploads/
+└── frontend/
+    ├── src/
+    │   ├── App.jsx              # Main app + all components
+    │   ├── api.js               # API client
+    │   ├── style.css            # Core styles
+    │   ├── style-extra.css      # 🆕 New feature styles
+    │   └── components/
+    │       ├── CoursesModule.jsx      # 🆕 AI registration + syllabus
+    │       ├── MeetingModule.jsx      # 🆕 Live problem solver + chat
+    │       ├── DeadlineModule.jsx     # 🆕 Smart deadlines + reminders
+    │       ├── ResourcesModule.jsx    # 🆕 Digital resources library
+    │       ├── ThesisModule.jsx       # 🆕 AI thesis roadmap
+    │       ├── ProjectsModule.jsx     # Projects & ideas
+    │       ├── SkillsLearningModule.jsx # Skills & AI paths
+    │       └── AdminModule.jsx        # Admin console
+    ├── package.json
+    └── vite.config.js
+```
 
 ---
 
 ## ⚙️ Setup & Run
 
-### 1. Backend Setup
+### 1. Backend
 ```bash
 cd backend
-python -m venv .venv
-.venv\Scripts\activate
 pip install -r requirements.txt
-copy .env.example .env
-# Edit .env and add your GEMINI_API_KEY and SECRET_KEY
-uvicorn app.main:app --reload
+# Edit .env and add your GEMINI_API_KEY
+python -m uvicorn app.main:app --reload --port 8000
 ```
-Backend runs at: `http://127.0.0.1:8000` (API docs at `/docs`).
 
-### 2. Frontend Setup
+### 2. Frontend
 ```bash
 cd frontend
 npm install
 npm run dev
-```
-Frontend runs at: `http://localhost:5173`.
-
-### 3. Database & Migrations
-- Default local database: SQLite (`edumentor.db`) with safe automatic schema upgrades on startup.
-- PostgreSQL / Supabase migration scripts are located in `backend/migrations/001_upgrade_modules.sql` and `backend/migrations/002_seed_skills_and_projects.sql`.
-
-
-## Digital Student Success Hub (Pro upgrade)
-
-The upgraded app adds a unified Student Success Hub with:
-- **AI Live Problem Solver:** Gemini-powered step-by-step help using the signed-in user's profile, thesis workspaces, enrolled courses and pending reminders as context. A transparent guided fallback is shown when Gemini is not configured.
-- **Meeting notices:** teachers/admins can publish sessions for all users, students or teachers.
-- **Personal deadlines:** users create, complete and delete reminders in their own account.
-- **Digital resource library:** teachers/admins publish links to PDF, PPT, DOC, video, documentation and other resources.
-- **Thesis roadmap:** seven practical phases from research-area selection to defense, with the student's saved thesis progress.
-- **AI course planner:** Gemini compares a student's goals with the actual course catalogue; it does not silently enroll the student.
-
-### Run locally (Windows PowerShell)
-
-Terminal 1:
-```powershell
-cd backend
-python -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
-pip install -r requirements.txt
-Copy-Item .env.example .env
-# Edit .env and add GEMINI_API_KEY=your_real_key (optional but required for Gemini answers)
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+# Opens at http://localhost:5173
 ```
 
-Terminal 2:
-```powershell
-cd frontend
-npm install
-npm run dev
+### 3. Environment Variables (backend/.env)
+```env
+GEMINI_API_KEY=your_key_here
+GEMINI_MODEL=gemini-2.0-flash
+SECRET_KEY=your_secret_key_here
 ```
-Open the Vite URL (normally http://localhost:5173). API docs: http://127.0.0.1:8000/docs
 
-### Important production checklist
-This is a development-ready upgrade, not a fully hosted commercial SaaS deployment. Before selling or opening it publicly: configure PostgreSQL (not the included local SQLite DB), HTTPS, secure secret management, email verification/password reset, rate limiting, audit logs, backups, file scanning and private file storage, privacy/retention policy, accessibility review, automated tests, monitoring, and a real reminder delivery provider (email/push). Course registration recommendations are advisory only; official enrollment rules remain authoritative. The resource hub currently publishes secure external URLs; it does not upload files directly.
+---
+
+## 🔑 New AI API Endpoints (v4.0)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/ai/meeting/solve` | 🆕 Live meeting problem solver |
+| POST | `/api/ai/deadline/analyze` | 🆕 Smart deadline AI analysis |
+| POST | `/api/ai/deadline/reminder-text` | 🆕 AI reminder generator |
+| POST | `/api/ai/resources/recommend` | 🆕 Digital resource finder |
+| POST | `/api/ai/resources/summarize-material` | 🆕 AI study pack generator |
+| POST | `/api/ai/thesis/roadmap` | 🆕 Full thesis roadmap |
+| POST | `/api/ai/thesis/chapter-outline` | 🆕 Chapter outline generator |
+| POST | `/api/ai/course/recommend-registration` | 🆕 AI course advisor |
+| POST | `/api/ai/course/generate-syllabus` | 🆕 AI syllabus generator |
+| POST | `/api/ai/skill/career-roadmap` | 🆕 Career skill roadmap |
+| POST | `/api/ai/project/ai-plan` | 🆕 AI project execution plan |
+| POST | `/api/ai/chat` | 🆕 Multi-turn AI chat |
+
+---
+
+## 👥 User Roles
+
+| Role | Capabilities |
+|------|-------------|
+| **Student** | Meeting solver, deadlines, thesis roadmap, resources, AI registration, projects, skills |
+| **Teacher** | Course management, AI syllabus, notice board, assignments, grade management |
+| **Admin** | Full platform control, user management, all features |
+
+---
+
+## 🎯 All Student Problems Solved
+
+| Problem | Solution in EduMentor-AI |
+|---------|--------------------------|
+| Confused in a meeting | Live Problem Solver → instant AI solution |
+| Missing deadlines | Smart Deadline Analyzer → today's priority |
+| Need study resources | AI Resource Finder → PPT, PDF, Videos, Tools |
+| Thesis feels overwhelming | AI Thesis Roadmap → week-by-week plan |
+| Don't know which course to take | AI Course Registration Advisor |
+| Course has no syllabus | AI Syllabus Generator → full 16-week plan |
+| Career skills unclear | AI Career Roadmap → month-by-month plan |
+| Project planning stuck | AI Project Plan → sprint plan + tech stack |
+| General academic questions | AI Assistant → multi-turn Gemini chat |
+
+---
+
+## 📄 License
+MIT License — EduMentor-AI v4.0 © 2026

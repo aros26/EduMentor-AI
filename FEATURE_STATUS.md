@@ -12,14 +12,9 @@
 | **Personalized Learning** | Interest/Level Recommendations & AI Learning Roadmap | Implemented & Tested | Recommends skills, projects, next activity & 4-phase AI roadmap |
 | **Admin Dashboard** | User Management, Categories, Skills, Resources & Activity Monitor | Implemented & Tested | Full admin console with live project activity feed |
 | **Database Migrations** | PostgreSQL/Supabase SQL Scripts & Safe Auto-Migration | Implemented & Tested | `backend/migrations/001_upgrade_modules.sql` & `002_seed_skills_and_projects.sql` |
-
-
-## Pro Digital Hub upgrade (2026-11-30)
-- Added authenticated AI problem-solving endpoint with Gemini + explicit fallback.
-- Added teacher meeting notice publishing and role-targeted visibility.
-- Added personal deadline/reminder CRUD.
-- Added teacher resource-link library for PDF/PPT/DOC/video/documentation URLs.
-- Added thesis roadmap and saved thesis progress view.
-- Added AI course recommendation endpoint grounded in the live course catalogue.
-- Added responsive React Student Success Hub navigation and UI.
-- Production limitations documented in README; this build does not claim email/push delivery or direct file upload in the new resource hub.
+| **Meeting Live Solver** | Meeting Notes + Live AI Problem Solver + Multi-Turn Meeting Chat | Implemented & Tested | `/api/ai/meeting/solve` & `/api/ai/chat` in `MeetingModule.jsx` |
+| **Smart Deadlines** | Deadline Urgency Tracking + AI Priority Analyzer + AI Reminders | Implemented & Tested | `/api/ai/deadline/analyze` & `/api/ai/deadline/reminder-text` in `DeadlineModule.jsx` |
+| **Digital Resources** | PPT/PDF/Docs Library + Search/Filter + AI Resource Finder & Study Pack | Implemented & Tested | `/api/ai/resources/recommend` & `/api/ai/resources/summarize-material` in `ResourcesModule.jsx` |
+| **Digital Thesis Roadmap** | Phase/Progress Tracker + AI Weekly Roadmap + AI Chapter Outlines | Implemented & Tested | `/api/ai/thesis/roadmap` & `/api/ai/thesis/chapter-outline` in `ThesisModule.jsx` |
+| **AI Course Outline & Reg** | AI Course Registration Advisor + 16-Week AI Digital Syllabus Generator | Implemented & Tested | `/api/ai/course/recommend-registration` & `/api/ai/course/generate-syllabus` in `CoursesModule.jsx` |
+| **AI Project & Career Plans** | AI Project Sprint/Execution Plan + Month-by-Month Career Skill Roadmap | Implemented & Tested | `/api/ai/project/ai-plan` & `/api/ai/skill/career-roadmap` |
