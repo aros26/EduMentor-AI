@@ -21,7 +21,8 @@ from .schemas import (
 from .security import hash_password, verify_password, make_token
 from .services.gemini_service import generate_answer, generate_specialized_ai
 from .deps import current_user, require_teacher, require_student, save_upload, UPLOAD
-from .routers import courses, projects_skills, ai_features, student_hub
+from .routers import courses, projects_skills, ai_features, student_hub, mongo_data
+from .services.mongo_service import mongo_status
 
 app = FastAPI(title="EduMentor-AI API", version="4.0.0")
 
@@ -48,6 +49,7 @@ app.include_router(courses.router)
 app.include_router(projects_skills.router)
 app.include_router(ai_features.router)
 app.include_router(student_hub.router)
+app.include_router(mongo_data.router)
 
 
 # ─── Serializers ──────────────────────────────────────────────────────────────
@@ -130,7 +132,9 @@ def assignment_dict(a: Assignment, my_sub_map: dict[int, Submission] | None = No
 
 @app.get("/api/health")
 def health():
-    return {"status": "ok", "service": "EduMentor-AI", "version": "4.0.0"}
+    return {"status": "ok", "service": "EduMentor-AI", "version": "4.0.0",
+            "relational_database": "Supabase PostgreSQL" if os.getenv("SUPABASE_DB_URL") else "DATABASE_URL (local SQLite by default)",
+            "mongodb": mongo_status()}
 
 
 # ─── Auth & Profile ───────────────────────────────────────────────────────────

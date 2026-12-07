@@ -5,7 +5,7 @@
 [![GitHub](https://img.shields.io/badge/GitHub-EduMentor--AI-blue)](https://github.com/aros26/EduMentor-AI)
 [![Version](https://img.shields.io/badge/version-4.0.0-green)]()
 [![AI](https://img.shields.io/badge/AI-Google%20Gemini-orange)]()
-[![Stack](https://img.shields.io/badge/Stack-FastAPI%20%2B%20React%20%2B%20SQLite-purple)]()
+[![Stack](https://img.shields.io/badge/Stack-FastAPI%20%2B%20React%20%2B%20Supabase%20%2B%20MongoDB-purple)]()
 
 ---
 
@@ -66,7 +66,9 @@ AI guides students through their entire research journey:
 
 | Layer | Technology |
 |-------|-----------|
-| **Backend** | FastAPI (Python) + SQLite + SQLAlchemy |
+| **Backend** | FastAPI (Python) + SQLAlchemy |
+| **Relational DB** | Supabase PostgreSQL (SQLite local fallback) |
+| **Document DB** | MongoDB Atlas + PyMongo |
 | **AI Engine** | Google Gemini API (`gemini-2.0-flash`) |
 | **Frontend** | React + Vite + Lucide Icons |
 | **Auth** | JWT Bearer Tokens + bcrypt |
@@ -83,7 +85,9 @@ EduMentor-AI-Pro/
 │   │   ├── main.py              # FastAPI app + all core APIs
 │   │   ├── models.py            # SQLAlchemy models
 │   │   ├── schemas.py           # Pydantic schemas
-│   │   ├── database.py          # DB setup + seeding
+│   │   ├── database.py          # Supabase/PostgreSQL (SQLite local fallback)
+│   │   ├── services/mongo_service.py # MongoDB connection + indexes
+│   │   ├── routers/mongo_data.py # MongoDB document APIs
 │   │   ├── security.py          # JWT + bcrypt
 │   │   ├── deps.py              # Dependencies
 │   │   ├── services/
@@ -189,3 +193,53 @@ SECRET_KEY=your_secret_key_here
 
 ## 📄 License
 MIT License — EduMentor-AI v4.0 © 2026
+
+
+## Dual Database Architecture (Supabase + MongoDB)
+
+EduMentor-AI uses two databases with separate responsibilities:
+
+- **Supabase PostgreSQL (system of record):** users, authentication-related profile data, courses, enrollments, notices, assignments, submissions, thesis records, projects, skills, reminders, and other relational records. Existing SQLAlchemy models and relational APIs continue to use this database.
+- **MongoDB Atlas (document store):** AI conversation transcripts, meeting notes/transcripts, and knowledge-document source text/chunks. These records are user-scoped and accessed through authenticated `/api/mongo/*` endpoints.
+
+### Configure Supabase PostgreSQL
+
+1. Open the Supabase project dashboard and select **Connect**.
+2. Copy the PostgreSQL connection URI for SQLAlchemy/your Python backend. Use the database password; URL-encode special characters in it.
+3. Put it in `backend/.env` as `SUPABASE_DB_URL=postgresql+psycopg://...`. Do not use the Supabase project HTTPS URL or anon key as a SQLAlchemy database URL.
+4. Keep `DATABASE_URL=sqlite:///./edumentor.db` only as a local fallback. When `SUPABASE_DB_URL` is set, it takes priority.
+5. Apply the SQL scripts in `backend/migrations/` to the Supabase database if those migrations are needed for your deployed schema. Back up existing data before applying migrations.
+
+### Configure MongoDB Atlas
+
+1. Create a MongoDB Atlas cluster and a database user.
+2. In **Network Access**, allow the IP address of the machine/server running the backend. Avoid opening access to everyone for production.
+3. Select **Connect > Drivers > Python**, copy the connection URI, and set `MONGODB_URI` in `backend/.env`.
+4. Set `MONGODB_DATABASE=edumentor_ai`. The backend creates required indexes automatically.
+
+### Install and run
+
+```powershell
+cd backend
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+# Copy .env.example to .env and configure both database URLs
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Check `GET /api/health` to see whether MongoDB is configured and connected. The app can still start without MongoDB, but MongoDB endpoints return HTTP 503 until `MONGODB_URI` is configured. Existing SQLite records are not copied automatically into Supabase; export/import or a dedicated migration is required if you need to preserve local data.
+
+### MongoDB API endpoints
+
+- `POST/GET/DELETE /api/mongo/conversations` — save, list, and delete the signed-in user's AI conversation history.
+- `POST/GET/DELETE /api/mongo/meeting-notes` — save and list meeting summaries, action items, and transcripts.
+- `POST/GET/DELETE /api/mongo/knowledge-documents` — store knowledge document metadata and split source text into chunks.
+
+All endpoints require the existing bearer token. A user can only access their own MongoDB documents. Knowledge chunks are stored for a future RAG retrieval step; **vector embeddings and semantic/vector search are not enabled by this database integration alone**.
+
+### Important security notes
+
+- Never commit `backend/.env`, database passwords, MongoDB URIs, or API keys.
+- Keep `.env.example` limited to blank placeholders.
+- Do not store passwords or authentication tokens in MongoDB conversation messages.
+- Use TLS-enabled Atlas/Supabase connections and restrict database network access in production.

@@ -18,3 +18,14 @@
 | **Digital Thesis Roadmap** | Phase/Progress Tracker + AI Weekly Roadmap + AI Chapter Outlines | Implemented & Tested | `/api/ai/thesis/roadmap` & `/api/ai/thesis/chapter-outline` in `ThesisModule.jsx` |
 | **AI Course Outline & Reg** | AI Course Registration Advisor + 16-Week AI Digital Syllabus Generator | Implemented & Tested | `/api/ai/course/recommend-registration` & `/api/ai/course/generate-syllabus` in `CoursesModule.jsx` |
 | **AI Project & Career Plans** | AI Project Sprint/Execution Plan + Month-by-Month Career Skill Roadmap | Implemented & Tested | `/api/ai/project/ai-plan` & `/api/ai/skill/career-roadmap` |
+
+
+## Dual Database Integration Update
+
+| Component | Status | Responsibility |
+|---|---|---|
+| Supabase PostgreSQL | Configurable | Relational application records through SQLAlchemy |
+| MongoDB Atlas | Implemented, requires URI | AI conversations, meeting notes/transcripts, knowledge documents and text chunks |
+| MongoDB API security | Implemented | Existing JWT-authenticated user scoping |
+| MongoDB indexes | Implemented | User/time indexes and unique document chunk indexes |
+| RAG embeddings/vector search | Not included | Requires an embedding model and a configured vector index/retrieval implementation |
