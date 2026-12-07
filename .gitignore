@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿# Python
 __pycache__/
 *.py[cod]
@@ -30,3 +31,25 @@ dist/
 Thumbs.db
 
 backend/edumentor.db
+=======
+# Python
+backend/__pycache__/
+backend/*.pyc
+backend/venv/
+backend/.venv/
+
+# Environment secrets
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+!backend/.env.example
+
+# React
+frontend/node_modules/
+frontend/dist/
+
+# Editor
+.vscode/
+>>>>>>> origin/feature-notification-advisor
