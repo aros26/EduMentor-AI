@@ -1,17 +1,55 @@
-
-# Python
+<<<<<<< HEAD
+﻿# Python
 __pycache__/
-*.pyc
-venv/
+*.py[cod]
+*.pyo
 .venv/
+venv/
+*.db
+*.sqlite3
+
+# Environment
+.env
+!.env.example
+
+# Uploads (keep folder, ignore files)
+uploads/*
+!uploads/.gitkeep
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+backend/edumentor.db
+=======
+# Python
+backend/__pycache__/
+backend/*.pyc
+backend/venv/
+backend/.venv/
 
 # Environment secrets
 .env
-*.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+!backend/.env.example
 
 # React
-node_modules/
-dist/
+frontend/node_modules/
+frontend/dist/
 
 # Editor
 .vscode/
+>>>>>>> origin/feature-notification-advisor
