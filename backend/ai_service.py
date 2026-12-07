@@ -74,34 +74,73 @@ Return valid JSON using this structure:
   "final_suggestion": "Final suggestion"
 }}
 
-Return JSON only. Use double quotes for all JSON keys and string values.
+Return JSON only.
+Use double quotes for all JSON keys and string values.
 Do not include Markdown.
 """
 
-    try:
-        for attempt in range(3):
+    # Retry settings
+    max_retries = 3
 
-            try:
-                response = client.models.generate_content(
-                    model="gemini-3.5-flash-lite",
-                    contents=prompt,
-                    config=types.GenerateContentConfig(
-                        response_mime_type="application/json",
-                        temperature=0.2
-                    )
+    for attempt in range(max_retries):
+
+        try:
+            print(f"Gemini AI Request: Attempt {attempt + 1}/{max_retries}")
+
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt,
+                config=types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.2
+                )
+            )
+
+            # Check empty response
+            if not response.text:
+                raise ValueError("Gemini returned an empty response.")
+
+            # Convert AI response into JSON
+            recommendation = json.loads(response.text)
+
+            print("Gemini AI Recommendation Generated Successfully!")
+
+            return recommendation
+
+        except Exception as e:
+
+            error_message = str(e).upper()
+
+            # Retry temporary server errors and rate limits
+            temporary_errors = [
+                "503",
+                "UNAVAILABLE",
+                "429",
+                "RESOURCE_EXHAUSTED",
+                "500",
+                "502",
+                "504",
+                "INTERNAL"
+            ]
+
+            is_temporary = any(
+                error in error_message
+                for error in temporary_errors
+            )
+
+            if is_temporary and attempt < max_retries - 1:
+
+                wait_time = 2 ** (attempt + 1)
+
+                print(
+                    f"Gemini temporarily unavailable. "
+                    f"Retrying in {wait_time} seconds..."
                 )
 
-                return json.loads(response.text)
+                time.sleep(wait_time)
+                continue
 
-            except Exception as e:
-                error_message = str(e)
+            # Stop if the error is permanent or retries are finished
+            raise Exception(f"Gemini AI Error: {str(e)}")
 
-                if "503" in error_message or "UNAVAILABLE" in error_message:
-                    if attempt < 2:
-                        time.sleep(3)
-                        continue
-
-                raise e
-
-    except Exception as e:
-        raise Exception(f"Gemini AI Error: {str(e)}")
+    raise Exception("Gemini AI failed after multiple attempts.")
